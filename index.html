@@ -1,0 +1,275 @@
+Perfect. Copy everything below this line and paste it into that text area:
+html<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>askRFIM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; color: #1a1a1a; }
+  header { background: #1a1a1a; color: white; padding: 1rem 2rem; display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; }
+  header span { font-size: 13px; color: #888; }
+  .container { max-width: 860px; margin: 2rem auto; padding: 0 1.5rem; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+  .tab { padding: 8px 18px; font-size: 14px; cursor: pointer; border: none; background: none; color: #666; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
+  .tab.active { color: #1a1a1a; font-weight: 500; border-bottom-color: #1a1a1a; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  textarea, input[type=text] { width: 100%; font-family: inherit; font-size: 14px; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; outline: none; background: white; color: #1a1a1a; }
+  textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+  textarea:focus, input:focus { border-color: #1a1a1a; }
+  .btn { padding: 10px 20px; font-size: 14px; font-weight: 500; border: none; border-radius: 8px; cursor: pointer; transition: opacity 0.15s; }
+  .btn-dark { background: #1a1a1a; color: white; }
+  .btn-dark:hover { opacity: 0.8; }
+  .btn-dark:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-ghost { background: white; color: #666; border: 1px solid #ddd; }
+  .btn-ghost:hover { border-color: #999; color: #1a1a1a; }
+  .card { background: white; border: 1px solid #e8e8e8; border-radius: 12px; padding: 1.25rem; margin-bottom: 12px; }
+  .card:hover { border-color: #ccc; }
+  .card-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .card-summary { font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 99px; background: #f0f0f0; color: #555; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .card-date { font-size: 12px; color: #aaa; }
+  .answer-box { background: white; border: 1px solid #e8e8e8; border-radius: 12px; padding: 1.25rem; font-size: 14px; line-height: 1.8; color: #1a1a1a; margin-top: 12px; white-space: pre-wrap; }
+  .answer-source { font-size: 12px; color: #aaa; margin-top: 8px; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #ddd; border-top-color: #1a1a1a; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty { text-align: center; padding: 3rem; color: #aaa; font-size: 14px; }
+  .search-row { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+  .search-row input { flex: 1; }
+  .status { font-size: 13px; color: #666; margin-left: 10px; }
+  .full-content { font-size: 13px; color: #666; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f0f0f0; white-space: pre-wrap; display: none; }
+  .toggle-btn { font-size: 12px; color: #aaa; background: none; border: none; cursor: pointer; padding: 0; }
+  .toggle-btn:hover { color: #1a1a1a; }
+  .stats { font-size: 13px; color: #888; margin-bottom: 1.25rem; }
+  .stats strong { color: #1a1a1a; }
+  .api-notice { background: #fff8e6; border: 1px solid #f0d070; border-radius: 8px; padding: 1rem; font-size: 13px; color: #7a5c00; margin-bottom: 1.5rem; }
+  .api-notice a { color: #7a5c00; font-weight: 600; }
+  input[type=password] { width: 100%; font-family: inherit; font-size: 14px; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; outline: none; background: white; color: #1a1a1a; margin-bottom: 8px; }
+  input[type=password]:focus { border-color: #1a1a1a; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>askRFIM</h1>
+  <span>AI Knowledge Base</span>
+</header>
+
+<div class="container">
+
+  <div id="api-setup" style="display:none">
+    <div class="api-notice">
+      <strong>One-time setup:</strong> Enter your Anthropic API key to power the AI features. Your key is saved in your browser only.
+      <br><br>
+      <input type="password" id="api-key-input" placeholder="sk-ant-...">
+      <button class="btn btn-dark" onclick="saveKey()">Save key</button>
+      <br><br>
+      <small>Get a key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></small>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('add')">Add knowledge</button>
+    <button class="tab" onclick="switchTab('browse')">Browse</button>
+    <button class="tab" onclick="switchTab('ask')">Ask</button>
+    <button class="tab" onclick="switchTab('settings')">Settings</button>
+  </div>
+
+  <div id="panel-add" class="panel active">
+    <div style="margin-bottom:12px">
+      <label style="font-size:13px;color:#666;display:block;margin-bottom:6px">Paste anything — notes, research, articles, meeting notes, links with context</label>
+      <textarea id="raw-input" placeholder="e.g. Notes from today's client call: they need a faster turnaround on reports, mentioned budget is approved for Q3, key contact is Sarah..."></textarea>
+    </div>
+    <div style="display:flex;align-items:center">
+      <button class="btn btn-dark" id="btn-add" onclick="addKnowledge()">✦ Organize with AI</button>
+      <span class="status" id="add-status"></span>
+    </div>
+    <div id="add-result"></div>
+  </div>
+
+  <div id="panel-browse" class="panel">
+    <div class="stats" id="browse-stats"></div>
+    <div id="entries-list"></div>
+  </div>
+
+  <div id="panel-ask" class="panel">
+    <div class="search-row">
+      <input type="text" id="question-input" placeholder="Ask anything about your knowledge base..." onkeydown="if(event.key==='Enter')askQuestion()">
+      <button class="btn btn-dark" id="btn-ask" onclick="askQuestion()">Ask</button>
+    </div>
+    <div id="answer-area"></div>
+  </div>
+
+  <div id="panel-settings" class="panel">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px">API Key</div>
+      <input type="password" id="settings-key-input" placeholder="sk-ant-...">
+      <button class="btn btn-dark" onclick="saveKeyFromSettings()">Update key</button>
+      <p style="font-size:12px;color:#aaa;margin-top:8px">Your key is stored in your browser's local storage. Never shared.</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-title" style="margin-bottom:12px">Data</div>
+      <button class="btn btn-ghost" onclick="exportData()">Export all entries</button>
+      <button class="btn btn-ghost" style="margin-left:8px" onclick="clearData()">Clear all entries</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DB_KEY = 'askrfim_entries_v1';
+const API_KEY_STORE = 'askrfim_apikey';
+
+function getKey() { return localStorage.getItem(API_KEY_STORE) || ''; }
+function saveKey() {
+  const k = document.getElementById('api-key-input').value.trim();
+  if(!k) return;
+  localStorage.setItem(API_KEY_STORE, k);
+  document.getElementById('api-setup').style.display = 'none';
+  alert('API key saved!');
+}
+function saveKeyFromSettings() {
+  const k = document.getElementById('settings-key-input').value.trim();
+  if(!k) return;
+  localStorage.setItem(API_KEY_STORE, k);
+  alert('API key updated!');
+}
+
+function loadEntries() {
+  try { return JSON.parse(localStorage.getItem(DB_KEY)) || []; }
+  catch { return []; }
+}
+function saveEntries(e) { localStorage.setItem(DB_KEY, JSON.stringify(e)); }
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['add','browse','ask','settings'][i]===name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='browse') renderBrowse();
+  if(name==='settings') { const k=getKey(); if(k) document.getElementById('settings-key-input').value=k; }
+}
+
+window.onload = function() {
+  if(!getKey()) document.getElementById('api-setup').style.display = 'block';
+};
+
+async function callClaude(prompt) {
+  const key = getKey();
+  if(!key) { alert('Please add your API key in Settings first.'); return null; }
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
+  });
+  const data = await r.json();
+  if(data.error) { alert('API error: ' + data.error.message); return null; }
+  return data.content.map(b => b.text||'').join('');
+}
+
+async function addKnowledge() {
+  const raw = document.getElementById('raw-input').value.trim();
+  if(!raw) return;
+  const btn = document.getElementById('btn-add');
+  const status = document.getElementById('add-status');
+  const result = document.getElementById('add-result');
+  btn.disabled = true;
+  status.innerHTML = '<span class="spinner"></span>AI is organizing...';
+  result.innerHTML = '';
+  const text = await callClaude(`Analyze this raw information and extract a structured knowledge entry. Return ONLY a JSON object, no markdown, no extra text:
+{"title":"concise descriptive title (max 8 words)","summary":"2-3 sentence summary","tags":["tag1","tag2","tag3"],"key_facts":["fact 1","fact 2","fact 3"]}
+Raw info:\n${raw}`);
+  if(text) {
+    try {
+      const parsed = JSON.parse(text.replace(/```json|```/g,'').trim());
+      const entry = { id: Date.now().toString(), ...parsed, raw, date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) };
+      const entries = loadEntries();
+      entries.unshift(entry);
+      saveEntries(entries);
+      result.innerHTML = `<div class="answer-box" style="margin-top:1rem"><strong>${entry.title}</strong><br><br>${entry.summary}<br><br><div class="tags">${entry.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`;
+      document.getElementById('raw-input').value = '';
+      status.innerHTML = '✓ Saved!';
+      setTimeout(()=>{ status.innerHTML=''; }, 2500);
+    } catch(e) { status.innerHTML = 'Could not parse response. Try again.'; }
+  }
+  btn.disabled = false;
+}
+
+function renderBrowse() {
+  const entries = loadEntries();
+  const stats = document.getElementById('browse-stats');
+  const list = document.getElementById('entries-list');
+  if(!entries.length) {
+    stats.innerHTML = '';
+    list.innerHTML = '<div class="empty">No entries yet. Add some knowledge!</div>';
+    return;
+  }
+  const allTags = [...new Set(entries.flatMap(e=>e.tags||[]))];
+  stats.innerHTML = `<strong>${entries.length}</strong> entries &nbsp;·&nbsp; <strong>${allTags.length}</strong> topics`;
+  list.innerHTML = entries.map(e => `
+    <div class="card">
+      <div class="card-title">${e.title}</div>
+      <div class="card-summary">${e.summary}</div>
+      <div class="tags">${(e.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-footer">
+        <span class="card-date">${e.date||''}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="toggle-btn" onclick="toggleContent('c-${e.id}',this)">show original ↓</button>
+          <button class="btn btn-ghost" style="padding:4px 10px;font-size:12px" onclick="deleteEntry('${e.id}')">Delete</button>
+        </div>
+      </div>
+      <div class="full-content" id="c-${e.id}">${e.raw||''}</div>
+    </div>`).join('');
+}
+
+function toggleContent(id, btn) {
+  const el = document.getElementById(id);
+  const shown = el.style.display === 'block';
+  el.style.display = shown ? 'none' : 'block';
+  btn.textContent = shown ? 'show original ↓' : 'hide original ↑';
+}
+
+function deleteEntry(id) {
+  if(!confirm('Delete this entry?')) return;
+  saveEntries(loadEntries().filter(e=>e.id!==id));
+  renderBrowse();
+}
+
+async function askQuestion() {
+  const q = document.getElementById('question-input').value.trim();
+  if(!q) return;
+  const btn = document.getElementById('btn-ask');
+  const area = document.getElementById('answer-area');
+  const entries = loadEntries();
+  if(!entries.length) { area.innerHTML = '<div class="answer-box">Your knowledge base is empty. Add some entries first!</div>'; return; }
+  btn.disabled = true;
+  area.innerHTML = '<div class="answer-box"><span class="spinner"></span>Searching your knowledge base...</div>';
+  const context = entries.map((e,i) => `[Entry ${i+1}: ${e.title}]\n${e.summary}\nKey facts: ${(e.key_facts||[]).join('; ')}\nOriginal: ${(e.raw||'').slice(0,400)}`).join('\n\n');
+  const answer = await callClaude(`You are a knowledge assistant. Answer the question using ONLY the knowledge base entries below. Be helpful and specific. If the answer isn't in the knowledge base, say so.\n\nKnowledge base:\n${context}\n\nQuestion: ${q}`);
+  if(answer) {
+    area.innerHTML = `<div class="answer-box">${answer}</div><div class="answer-source">Based on ${entries.length} entr${entries.length===1?'y':'ies'} in your knowledge base</div>`;
+  }
+  btn.disabled = false;
+}
+
+function exportData() {
+  const data = JSON.stringify(loadEntries(), null, 2);
+  const a = document.createElement('a');
+  a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(data);
+  a.download = 'askrfim-export.json';
+  a.click();
+}
+
+function clearData() {
+  if(confirm('Delete ALL entries? This cannot be undone.')) {
+    localStorage.removeItem(DB_KEY);
+    renderBrowse();
+  }
+}
+</script>
+</body>
+</html>
